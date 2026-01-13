@@ -1,0 +1,75 @@
+---
+title: "Análisis de Componentes Principales (PCA) en fémures de lagartos"
+author: "Leandro Sudaro"
+date: "2025-07-29"
+output: html_document
+---
+
+El proyecto personal consistió en el análisis de 11 medidas lineales de fémures de 16 lagartos pertenecientes al Museo de La Plata, con el fin de evaluar su variabilidad intraespecífica. Para ello, se realizó un análisis de componentes principales (PCA) como un método exploratorio de la variabilidad total del conjunto.
+
+Abrimos la matriz de datos.
+
+```{r}
+
+data = read.csv( "Femur.csv" ,header = TRUE)
+```
+
+Seleccionamos los datos numéricos para el PCA.
+Se presentan 2 métodos para el caso.
+
+```{r}
+#Alternativa con sapply
+data_numeric = data[, sapply(data, is.numeric)]
+
+#Alternativa quitando la primer columna
+data_numeric = data_numeric[, -1]
+```
+
+Realizamos el PCA.
+
+```{r}
+#Realizamos el PCA con variables normalizadas
+pca_result = prcomp(data_numeric, scale = TRUE)
+
+#Podemos con summary desgranar los distintos componentes y cuanta variación representan
+summary(pca_result)
+
+```
+
+Graficamos los resultados con ggplot.
+
+```{r}
+#Abrimos ggplot2
+library(ggplot2)
+
+#El primer paso es extraer el objeto prcomp los datos de los componentes principales y realizar un data frame con eso, para lo que usaremos la función as.data.frame y extraeremos el objeto "x" de PCA.
+pca_df = as.data.frame(pca_result$x)
+
+#Hecho eso, ya se puede graficar con ggplot 2
+ggplot(pca_df,  aes(x = PC1, y = PC2)) +
+  geom_point(colour = "black", fill = "red", shape = 21, size = 2) +
+  labs(title = "PCA de fémures", x = "PC1", y = "PC2") +
+  theme(plot.title = element_text(hjust = 0.5, size = 15),
+      axis.title.x = element_text(size = 12),
+      axis.title.y = element_text(size = 12))
+
+```
+
+Agregamos las etiquetas y utilizamos ggrepel para evitar superposición de las mismas.
+
+```{r}
+library(ggrepel)
+
+#Extraemos la columna y la insertamos en la nueva matriz
+pca_df$Ejemplares = data$Ejemplares
+
+#graficamos agregando las etiquetas
+ggplot(pca_df,  aes(x = PC1, y = PC2)) +
+  geom_label_repel(aes(label = Ejemplares), fill = "red") +
+  geom_point(colour = "black", fill = "darkred", shape = 21, size = 2) +
+  labs(title = "PCA de fémures", x = "PC1 (50,5%)", y = "PC2 (14,8)") +
+  theme(plot.title = element_text(hjust = 0.5, size = 15))
+
+```
+
+
