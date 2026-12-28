@@ -15,3 +15,5 @@ Análisis exploratorio de la variabilidad intraespecífica en 11 medidas lineale
 - R
 - ggplot2
 - ggrepel
+
+AVISO: Las medidas fueron medidas preliminares que fueron mal tomadas, evitar utilizarlas.
