@@ -21,8 +21,6 @@ Se presentan 2 métodos para el caso.
 #Alternativa con sapply
 data_numeric = data[, sapply(data, is.numeric)]
 
-#Alternativa quitando la primer columna
-data_numeric = data_numeric[, -1]
 ```
 
 Realizamos el PCA.
