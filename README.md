@@ -8,7 +8,7 @@ Análisis exploratorio de la variabilidad intraespecífica en 11 medidas lineale
 - Visualización con ggplot2
 
 ## Archivos
-- `pca_femur.Rmd`: análisis completo
+- `PCA_femur.Rmd`: análisis completo
 - `Femur.csv`: datos
 
 ## Tecnologías
@@ -16,4 +16,7 @@ Análisis exploratorio de la variabilidad intraespecífica en 11 medidas lineale
 - ggplot2
 - ggrepel
 
-AVISO: Las medidas fueron medidas preliminares que fueron mal tomadas, evitar utilizarlas.
+AVISO: Datos preliminares con errores de medición: el objetivo es mostrar el flujo de análisis, no sacar conclusiones biológicas.
+
+
+<img width="1902" height="995" alt="image" src="https://github.com/user-attachments/assets/84fb1a1f-21dd-4d53-aa59-46f975640b7f" />
